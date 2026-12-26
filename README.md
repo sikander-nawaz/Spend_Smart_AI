@@ -17,7 +17,8 @@ A small expense tracker with an AI assistant (tool calling). Record income and e
 ## Stack
 
 - Next.js 16 (App Router) 
-- TypeScript, Tailwind CSS 
+- TypeScript
+- Tailwind CSS 
 - Supabase (PostgreSQL and Auth) 
 - Zod
 - Recharts
