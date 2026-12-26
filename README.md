@@ -16,29 +16,37 @@ A small expense tracker with an AI assistant (tool calling). Record income and e
 
 ## Stack
 
-Next.js 16 (App Router), TypeScript, Tailwind CSS, Supabase (PostgreSQL and Auth), Zod, Recharts, Lucide, OpenRouter (or the Google Gemini API), Vercel. UI components are written with Tailwind directly, without shadcn/ui.
+- Next.js 16 (App Router) 
+- TypeScript, Tailwind CSS 
+- Supabase (PostgreSQL and Auth) 
+- Zod
+- Recharts
+- Lucide
+- OpenRouter (or the Google Gemini API)
+- Vercel 
+- (UI components are written with Tailwind directly, without shadcn/ui)
 
 ## Screenshots
 
 ### Landing page
 
-![Landing page](docs/screenshots/landing.png)
+![Landing page](assets/index.png)
 
 ### Login
 
-![Login](docs/screenshots/login.png)
+![Login](assets/login.png)
 
 ### Dashboard
 
-![Dashboard](docs/screenshots/dashboard.png)
+![Dashboard](assets/dashboard.png)
 
 ### Transactions
 
-![Transactions](docs/screenshots/transactions.png)
+![Transactions](assets/transactions.png)
 
 ### AI assistant adding entries
 
-![AI assistant adding entries](docs/screenshots/assistant.png)
+![AI assistant adding entries](assets/assistant.png)
 
 ## Using the AI assistant
 
