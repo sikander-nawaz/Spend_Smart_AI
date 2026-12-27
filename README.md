@@ -22,23 +22,31 @@ Next.js 16 (App Router), TypeScript, Tailwind CSS, Supabase (PostgreSQL and Auth
 
 ### Landing page
 
-![Landing page](docs/screenshots/landing.png)
+![Landing page](assests\landingPage.png)
+
+### Signup
+
+![Signup](assests\signup.png)
 
 ### Login
 
-![Login](docs/screenshots/login.png)
+![Login](assests\login.png)
 
 ### Dashboard
 
-![Dashboard](docs/screenshots/dashboard.png)
+![Dashboard](assests\dashboard.png)
 
 ### Transactions
 
-![Transactions](docs/screenshots/transactions.png)
+![Transactions](assests\transactions.png)
 
 ### AI assistant adding entries
 
-![AI assistant adding entries](docs/screenshots/assistant.png)
+![AI assistant adding entries](assests\assistant.png)
+
+### Setting
+
+![Setting](assests\setting.png)
 
 ## Using the AI assistant
 
