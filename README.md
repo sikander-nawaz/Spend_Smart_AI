@@ -22,7 +22,7 @@ Next.js 16 (App Router), TypeScript, Tailwind CSS, Supabase (PostgreSQL and Auth
 
 ### Landing page
 
-![Landing page](assests\landingPage.png)
+![Landing page](assests/landingPage.png)
 
 ### Signup
 
