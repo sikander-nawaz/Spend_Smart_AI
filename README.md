@@ -35,27 +35,27 @@ A small expense tracker with an AI assistant (tool calling). Record income and e
 
 ### Signup
 
-![Signup](assests\signup.png)
+![Signup](assests/signup.png)
 
 ### Login
 
-![Login](assests\login.png)
+![Login](assests/login.png)
 
 ### Dashboard
 
-![Dashboard](assests\dashboard.png)
+![Dashboard](assests/dashboard.png)
 
 ### Transactions
 
-![Transactions](assests\transactions.png)
+![Transactions](assests/transactions.png)
 
 ### AI assistant adding entries
 
-![AI assistant adding entries](assests\assistant.png)
+![AI assistant adding entries](assests/assistant.png)
 
 ### Setting
 
-![Setting](assests\setting.png)
+![Setting](assests/setting.png)
 
 ## Using the AI assistant
 
@@ -151,5 +151,5 @@ npm run build
 
 ## Links
 
-- GitHub: _not created yet_
-- Live site: _not deployed yet_
+- GitHub: [https://github.com/sikander-nawaz/Spend_Smart_AI.git](https://github.com/sikander-nawaz/Spend_Smart_AI.git)
+- Live site: [https://spend-smart-ai-assistant.vercel.app/](https://spend-smart-ai-assistant.vercel.app/)
