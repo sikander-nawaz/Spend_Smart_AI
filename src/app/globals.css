@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+/* Palette taken from the logo: teal through blue into indigo. */
+@theme {
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #15183b;
+  --color-mist: #f3f5fd;
+  --color-mint: #17b583;
+  --color-sky: #2bb3d6;
+  --color-brand: #4f46e0;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-mist);
+  color: var(--color-ink);
+}
+
+h1, h2 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+/* Hand cursor on everything clickable (Tailwind 4 leaves buttons with the arrow). */
+@layer base {
+  button:not(:disabled),
+  select:not(:disabled),
+  summary,
+  [role="button"],
+  input[type="date"],
+  input[type="month"],
+  ::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Animations, switched off for people who ask their device for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  main > * {
+    animation: rise 0.45s ease-out backwards;
+  }
+  main > :nth-child(2) { animation-delay: 0.08s; }
+  main > :nth-child(3) { animation-delay: 0.16s; }
+  main > :nth-child(n + 4) { animation-delay: 0.24s; }
+
+  .rise { animation: rise 0.3s ease-out backwards; }
+  .pop-in { animation: pop-in 0.22s ease-out; transform-origin: bottom right; }
+  .float { animation: float 3.2s ease-in-out infinite; }
+  main > .float { animation: rise 0.45s ease-out backwards, float 3.2s ease-in-out 0.5s infinite; }
+
+  .lift { transition: translate 0.2s, box-shadow 0.2s; }
+  .lift:hover { translate: 0 -4px; box-shadow: 0 14px 30px -12px rgb(15 23 42 / 0.25); }
+
+  button:not(:disabled), a { transition: color 0.15s, background-color 0.15s, scale 0.15s, transform 0.15s; }
+  button:not(:disabled):active { scale: 0.96; }
+
+  nav a svg { transition: scale 0.2s; }
+  nav a:hover svg { scale: 1.2; }
+  .logo { transition: rotate 0.3s, scale 0.3s; }
+  .logo:hover { rotate: -6deg; scale: 1.08; }
+}
+
+@keyframes rise {
+  from { opacity: 0; translate: 0 14px; }
+}
+@keyframes pop-in {
+  from { opacity: 0; scale: 0.85; translate: 0 16px; }
+}
+@keyframes float {
+  50% { translate: 0 -7px; }
+}
+
+/* Primary button: the logo gradient, which slides on hover. */
+.btn-brand {
+  background-image: linear-gradient(100deg, #0d7a68, #1d6fb8, #4f46e0, #1d6fb8, #0d7a68);
+  background-size: 250% 100%;
+}
+.aurora { position: relative; isolation: isolate; overflow: hidden; }
+.aurora::before,
+.aurora::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 34rem;
+  height: 34rem;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.28;
+}
+.aurora::before { background: var(--color-mint); top: -12rem; left: -10rem; }
+.aurora::after { background: var(--color-brand); bottom: -14rem; right: -10rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-brand { transition: background-position 0.6s, scale 0.15s; }
+  .btn-brand:hover { background-position: 100% 0; }
+  .aurora::before { animation: drift 14s ease-in-out infinite alternate; }
+  .aurora::after { animation: drift 18s ease-in-out infinite alternate-reverse; }
+  /* The money line draws itself. */
+  .draw { stroke-dasharray: 1; animation: draw 1.6s 0.2s ease-out backwards; }
+  /* The landing page example plays in order: message, thinking, saved entry. */
+  .step-1 { animation: rise 0.5s 0.5s ease-out backwards; }
+  .step-2 { animation: rise 0.5s 1.4s ease-out backwards; }
+  .step-3 { animation: pop-in 0.45s 2.3s cubic-bezier(0.2, 1.4, 0.4, 1) backwards; }
+}
+
+@keyframes drift {
+  to { translate: 6rem 4rem; scale: 1.15; }
+}
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+}
+
+/* Edge draws its own reveal button; ours is used instead. */
+input::-ms-reveal {
+  display: none;
+}
+
+/* Login and sign-up: the card flips over. */
+@media (prefers-reduced-motion: no-preference) {
+  main > .flip-in { animation: flip-in 0.45s ease-out backwards; }
+  main > .flip-out { animation: flip-out 0.27s ease-in forwards; }
+}
+@keyframes flip-in {
+  from { opacity: 0; transform: rotateY(-80deg) scale(0.94); }
+}
+@keyframes flip-out {
+  to { opacity: 0; transform: rotateY(80deg) scale(0.94); }
+}
